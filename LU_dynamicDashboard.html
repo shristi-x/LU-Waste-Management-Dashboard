@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LU Campus Waste Management Analytics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff;--fg:#1a1a1a;--navy:#1F497D;--mut:#5b6573;--line:#d0d4da;--card:#fff;--soft:#f3f6fa;--b:#4F81BD;--r:#C0504D;--g:#9BBB59;--warn:#fdecea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181e;--fg:#e8ebef;--navy:#8fb4e3;--mut:#9aa5b3;--line:#323a45;--card:#1b2028;--soft:#222831;--warn:#3a2224}}
+:root[data-theme="dark"]{--bg:#14181e;--fg:#e8ebef;--navy:#8fb4e3;--mut:#9aa5b3;--line:#323a45;--card:#1b2028;--soft:#222831;--warn:#3a2224}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+h1{margin:0;font-size:clamp(22px,4vw,30px);color:var(--navy)}
+.sub{font-size:16px;margin:4px 0 14px;color:var(--fg)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar .lbl{font-weight:700;color:var(--mut)}
+button,select,input{font:inherit;color:inherit}
+.chip,.btn{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.btn{border-radius:6px}.btn:hover{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:4px}
+.kpi b{display:block;font-size:14px}.kpi span{font-size:30px;font-weight:700;color:var(--navy)}
+.kpi small{display:block;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.box{border:1px solid var(--line);background:var(--card);padding:10px;border-radius:4px;min-width:0}
+.box h2{font-size:15px;margin:0 0 6px;text-align:center;color:var(--mut)}
+.cv{position:relative;height:300px}
+.panel{margin-top:14px}.panel h2{text-align:left;color:var(--navy);font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.row{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:5px 0}
+.row input{width:100%}
+.res{margin-top:8px;padding:8px;background:var(--soft);border-radius:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
+tr.alert td{background:var(--warn)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:var(--b)}
+.alert .meter i{background:var(--r)}
+.note{color:var(--mut);font-size:12px;margin-top:6px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px}
+.banner{background:var(--warn);border:1px solid var(--r);color:var(--fg);padding:8px 12px;border-radius:4px;margin-bottom:12px;font-weight:700}
+.al{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-left:4px solid var(--r);background:var(--warn);margin:5px 0;border-radius:3px}
+.al.threshold,.al.predicted{border-color:#F79646}.al.ack{opacity:.55;background:var(--soft);border-color:var(--line)}
+.al small{color:var(--mut)}input[type=text],input[type=number]{border:1px solid var(--line);background:var(--card);padding:4px 6px;border-radius:4px}
+
+/* ===== Form-field visibility fix (colours only; layout untouched) ===== */
+:root{--field-bg:#fff;--field-fg:#1a1a1a;--field-ph:#6b7380;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-bg:#222831;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}}
+:root[data-theme="dark"]{--field-bg:#222831;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}
+select,input[type=text],input[type=number],input[type=search],input[type=url],textarea{
+background-color:var(--field-bg);color:var(--field-fg);-webkit-text-fill-color:var(--field-fg);border:1px solid var(--line);caret-color:var(--field-fg)}
+select{padding:4px 6px;border-radius:4px}
+select option,select optgroup{background-color:var(--field-bg);color:var(--field-fg)}
+input::placeholder,textarea::placeholder{color:var(--field-ph);-webkit-text-fill-color:var(--field-ph);opacity:1}
+input::-webkit-input-placeholder{color:var(--field-ph);opacity:1}
+input::-moz-placeholder{color:var(--field-ph);opacity:1}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--b);outline-offset:1px}
+input:-webkit-autofill{-webkit-text-fill-color:var(--field-fg);-webkit-box-shadow:0 0 0 100px var(--field-bg) inset}
+</style></head><body><div class="wrap">
+<h1>LU Campus Waste Management Analytics</h1>
+<div class="sub">proposed smart waste management with iot intervention</div>
+<div id="banner" class="banner" role="alert" hidden></div>
+
+<div class="bar" id="catbar"><span class="lbl">Priority:</span></div>
+<div class="bar"><span class="lbl" id="selinfo">Zone filter: all zones (click any bar to focus a zone)</span>
+<button class="btn" id="clear">Clear filters</button>
+<button class="btn" id="csv">Export CSV</button>
+<button class="btn" id="reset">Reset to workbook values</button></div>
+
+<div class="cards">
+<div class="kpi"><b>Total Zone</b><span id="k1"></span></div>
+<div class="kpi"><b>high priority zone</b><span id="k2"></span></div>
+<div class="kpi"><b>Avg priority score</b><span id="k3"></span></div>
+<div class="kpi"><b>sensor recommended zone</b><span id="k4"></span><small id="k4s"></small></div>
+</div>
+
+<div class="grid">
+<div class="box"><h2>Campus Zone Waste Management Priority</h2><div class="cv"><canvas id="c1"></canvas></div></div>
+<div class="box"><h2>Campus Footfall Vs Infrastructure Gap</h2><div class="cv"><canvas id="c2"></canvas></div></div>
+<div class="box"><h2>Waste Management Priority Distribution</h2><div class="cv"><canvas id="c3"></canvas></div></div>
+<div class="box"><h2>Proposed Smart-Bin Sensor Suitability by Zone</h2><div class="cv"><canvas id="c4"></canvas></div></div>
+</div>
+
+<div class="box panel" id="alerts"><h2>Alerts &amp; notifications <span class="tag" id="abadge" style="background:#C0504D">0</span></h2>
+<div class="bar"><label>Alert when fill ≥ <b id="alv"></b>%</label><input type="range" id="alt" min="50" max="100" step="5" aria-label="Alert threshold">
+<label><input type="checkbox" id="snd"> Sound</label><button class="btn" id="ackall">Acknowledge all</button><button class="btn" id="clrlog">Clear log</button></div>
+<div id="alog"></div></div>
+
+<div class="two">
+<div class="box panel"><h2>What-if: edit a zone's proxy scores</h2>
+<select id="zsel" aria-label="Zone"></select>
+<div id="sliders"></div>
+<div class="res" id="res"></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>High ≥</span><input type="range" id="hi" min="2" max="5" step="0.1"><span id="hiv"></span></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Medium ≥</span><input type="range" id="med" min="1" max="4" step="0.1"><span id="medv"></span></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Sensor if ≥</span><input type="range" id="sens" min="1" max="5" step="1"><span id="sensv"></span></div>
+<div class="note">Scores are representative proxies (1–5), not measured LU readings. Edits and thresholds recalculate every card and chart and are remembered in this browser.</div></div>
+
+<div class="box panel"><h2>Live sensor monitoring</h2>
+<div class="res" id="srcst"></div>
+<div class="bar"><button class="btn" id="run">▶ Start simulator</button><span class="note">Demo data only</span></div>
+<div class="bar"><input type="text" id="url" placeholder="https://your-cloud-api/readings" style="flex:1;min-width:170px" aria-label="API endpoint"><input type="number" id="ivl" min="2" value="10" style="width:62px" aria-label="Seconds between checks"><button class="btn" id="conn">Connect API</button></div>
+<div class="bar"><select id="tz" aria-label="Zone"></select><input type="number" id="tf" min="0" max="100" value="85" style="width:68px" aria-label="Fill %"><button class="btn" id="send">Send test reading</button></div>
+<div class="tw"><table><thead><tr><th>Zone</th><th>Fill</th><th></th><th>Overflow in</th><th></th></tr></thead><tbody id="sim"></tbody></table></div>
+<div class="note">Every source (simulator, test reading, API) feeds the same function, <code>pushReading({zone, fill})</code>. A real ESP32 sensor would use that same route later.</div></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const BASE=[["Academic Block / Classrooms",4,3,3,2,2],["Library",3,3,2,2,1],["Canteen / Cafeteria",5,5,4,4,3],["Hostel / Residential",5,5,4,4,3],["Labs / Workshops",3,2,3,4,3],["Administrative Offices",3,3,3,2,2],["Main Entry / Visitor Area",4,4,3,3,2],["Gardens / Outdoor Areas",3,4,3,2,2]];
+const PROX=["Footfall","Waste generation","Overflow risk","Infrastructure gap","Sensor suitability"];
+const COL={High:"#4F81BD",Low:"#C0504D",Medium:"#9BBB59"};
+const $=id=>document.getElementById(id);
+const fresh=()=>({z:BASE.map(r=>({n:r[0],v:r.slice(1)})),hi:3.5,med:2.5,sens:3,alert:80});
+let S=fresh(),cat="all",sel=null,zi=0,fill={},timer=null;
+try{const s=JSON.parse(localStorage.getItem("luw")||"null");if(s&&s.z&&s.z.length===8)S=s}catch(e){}
+S.alert=S.alert||80;
+const save=()=>{try{localStorage.setItem("luw",JSON.stringify(S))}catch(e){}};
+const score=z=>z.v.reduce((a,b)=>a+b,0)/5;
+const catOf=z=>{const s=score(z);return s>=S.hi?"High":s>=S.med?"Medium":"Low"};
+const vis=()=>S.z.filter(z=>(cat==="all"||catOf(z)===cat)&&(!sel||z.n===sel));
+const mut=()=>getComputedStyle(document.documentElement).getPropertyValue("--mut").trim()||"#5b6573";
+const lineC=()=>getComputedStyle(document.documentElement).getPropertyValue("--line").trim()||"#ccc";
+Chart.defaults.font.family="Calibri,Carlito,Arial,sans-serif";
+const mk=(id,cfg)=>new Chart($(id),Object.assign({options:{}},cfg));
+const baseOpt=(h)=>({responsive:true,maintainAspectRatio:false,indexAxis:h?"y":"x",
+ plugins:{legend:{display:false}},animation:{duration:350},
+ onClick:(e,els,ch)=>{if(els.length){const n=ch.data.labels[els[0].index];sel=sel===n?null:n;if(sel)zi=S.z.findIndex(z=>z.n===sel);draw()}},
+ onHover:(e,els)=>{e.native.target.style.cursor=els.length?"pointer":"default"}});
+const C={};
+C.c1=mk("c1",{type:"bar",data:{labels:[],datasets:[{data:[],backgroundColor:[]}]},options:Object.assign(baseOpt(true),{scales:{x:{min:0,max:5,title:{display:true,text:"Priority score (mean)"}}}})});
+C.c2=mk("c2",{type:"bar",data:{labels:[],datasets:[{label:"Footfall proxy",data:[],backgroundColor:"#4F81BD"},{label:"Infrastructure gap proxy",data:[],backgroundColor:"#C0504D"}]},options:Object.assign(baseOpt(false),{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{min:0,max:5}}})});
+C.c3=mk("c3",{type:"pie",data:{labels:["High","Low","Medium"],datasets:[{data:[],backgroundColor:[COL.High,COL.Low,COL.Medium]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}},
+ onClick:(e,els,ch)=>{if(els.length){const l=ch.data.labels[els[0].index];cat=cat===l?"all":l;draw()}}}});
+C.c4=mk("c4",{type:"bar",data:{labels:[],datasets:[{data:[],backgroundColor:[]}]},options:Object.assign(baseOpt(true),{scales:{x:{min:0,max:5,title:{display:true,text:"Smart sensor suitability (1-5)"}}}})});
+
+function draw(){
+ const all=S.z,v=vis(),sorted=[...v].sort((a,b)=>score(b)-score(a));
+ const dim=n=>sel&&n!==sel?"#4F81BD55":"#4F81BD";
+ const d1=C.c1.data;d1.labels=sorted.map(z=>z.n);d1.datasets[0].data=sorted.map(z=>+score(z).toFixed(2));d1.datasets[0].backgroundColor=sorted.map(z=>sel===z.n?"#1F497D":"#4F81BD");
+ const d2=C.c2.data;const o2=cat==="all"&&!sel?all:v;d2.labels=o2.map(z=>z.n);d2.datasets[0].data=o2.map(z=>z.v[0]);d2.datasets[1].data=o2.map(z=>z.v[3]);
+ const base=sel?all.filter(z=>z.n===sel):all;
+ C.c3.data.datasets[0].data=["High","Low","Medium"].map(c=>base.filter(z=>catOf(z)===c).length);
+ C.c3.data.datasets[0].borderWidth=0;
+ const s4=[...v].sort((a,b)=>b.v[4]-a.v[4]);const d4=C.c4.data;d4.labels=s4.map(z=>z.n);d4.datasets[0].data=s4.map(z=>z.v[4]);d4.datasets[0].backgroundColor=s4.map(z=>z.v[4]>=S.sens?(sel===z.n?"#1F497D":"#4F81BD"):"#4F81BD66");
+ Object.values(C).forEach(c=>{const m=mut(),l=lineC();if(c.options.scales){for(const k in c.options.scales){const s=c.options.scales[k];s.ticks={color:m};s.grid={color:l};if(s.title)s.title.color=m}}
+  if(c.options.plugins.legend.labels===undefined)c.options.plugins.legend.labels={color:m};c.update()});
+ $("k1").textContent=v.length;$("k2").textContent=v.filter(z=>catOf(z)==="High").length;
+ $("k3").textContent=v.length?(v.reduce((a,z)=>a+score(z),0)/v.length).toFixed(2):"–";
+ const sz=v.filter(z=>z.v[4]>=S.sens);$("k4").textContent=sz.length;$("k4s").textContent="suitability ≥ "+S.sens;
+ $("selinfo").textContent=sel?"Zone filter: "+sel:"Zone filter: all zones (click any bar to focus a zone)";
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+ panel();sim();showAlerts();save();
+}
+const cb=$("catbar");
+["all","High","Medium","Low"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.dataset.c=c;b.textContent=c==="all"?"All":c;b.onclick=()=>{cat=c;draw()};cb.appendChild(b)});
+const zs=$("zsel");S.z.forEach((z,i)=>zs.add(new Option(z.n,i)));
+zs.onchange=()=>{zi=+zs.value;panel()};
+const sl=$("sliders");PROX.forEach((p,i)=>{const r=document.createElement("div");r.className="row";r.innerHTML=`<span>${p}</span><input type="range" min="1" max="5" step="1" data-i="${i}" aria-label="${p}"><b></b>`;sl.appendChild(r);
+ r.querySelector("input").oninput=e=>{S.z[zi].v[i]=+e.target.value;draw()}});
+function panel(){zs.value=zi;const z=S.z[zi];sl.querySelectorAll("input").forEach((inp,i)=>{inp.value=z.v[i];inp.nextElementSibling.textContent=z.v[i]});
+ const c=catOf(z);$("res").innerHTML=`Priority score <b>${score(z).toFixed(1)}</b> · <span class="tag" style="background:${COL[c]}">${c}</span> · sensor ${z.v[4]>=S.sens?"recommended":"not recommended"}`;
+ [["hi","hiv"],["med","medv"],["sens","sensv"]].forEach(([k,o])=>{$(k).value=S[k];$(o).textContent=S[k]})}
+[["hi",1],["med",1],["sens",0]].forEach(([k])=>{$(k).oninput=e=>{S[k]=+e.target.value;draw()}});
+$("clear").onclick=()=>{cat="all";sel=null;draw()};
+$("reset").onclick=()=>{S=fresh();cat="all";sel=null;draw()};
+$("csv").onclick=()=>{const rows=[["Campus zone",...PROX.map(p=>p+" proxy (1-5)"),"Priority score (mean)","priority category"],...vis().map(z=>[z.n,...z.v,score(z).toFixed(2),catOf(z)])];
+ const t=rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(t);a.download="lu_waste_zones.csv";a.click()};
+
+const hist={},alerts=[],alerted={};let clock=Date.now(),poll=null,aid=0;
+const now=()=>timer?clock:Date.now();
+const rate=z=>0.3+0.25*z.v[1]+0.1*z.v[0];
+const init=z=>Math.min(70,15+z.v[2]*9+Math.random()*10);
+const st=m=>{$("srcst").textContent=m};
+const tm=t=>new Date(t).toLocaleTimeString();
+function eta(z){const h=hist[z.n]||[];if(h.length>=2){const a=h[0],b=h[h.length-1],sl=(b.f-a.f)/((b.t-a.t)/60000);if(sl>0.01)return(100-b.f)/sl}return(100-fill[z.n])/rate(z)}
+function beep(){if(!$("snd").checked)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.25)}catch(e){}}
+function check(z,f,t){const e=eta(z),lvl=f>=100?"overflow":f>=S.alert?"threshold":e<=30?"predicted":null;
+ if(lvl&&alerted[z.n]!==lvl){alerted[z.n]=lvl;
+  const msg=lvl==="overflow"?"Bin is full: overflow":lvl==="threshold"?`Fill reached ${Math.round(f)}% (limit ${S.alert}%)`:`Predicted overflow in about ${Math.round(e)} min`;
+  alerts.unshift({id:++aid,t:t||now(),zone:z.n,lvl,msg,ack:false});if(lvl!=="predicted")beep()}
+ if(!lvl)delete alerted[z.n];showAlerts()}
+function ingest(r){const z=S.z.find(x=>x.n===r.zone),f=Math.max(0,Math.min(100,+r.fill));if(!z||isNaN(f))return false;
+ const t=r.time?(Date.parse(r.time)||now()):now(),h=hist[z.n]=hist[z.n]||[];h.push({f,t});if(h.length>6)h.shift();
+ fill[z.n]=f;check(z,f,t);sim();return true}
+window.pushReading=ingest;
+function sim(){const zs2=S.z.filter(z=>fill[z.n]!=null&&(!sel||z.n===sel)&&(cat==="all"||catOf(z)===cat));
+ const rows=zs2.map(z=>({z,f:fill[z.n],e:eta(z)})).sort((a,b)=>a.e-b.e);
+ $("sim").innerHTML=rows.length?rows.map(r=>{const al=r.f>=S.alert||r.e<=30;return`<tr class="${al?"alert":""}"><td>${r.z.n}</td><td>${r.f.toFixed(0)}%</td><td><div class="meter"><i style="width:${r.f}%"></i></div></td><td>${r.f>=100?"overflow":Math.round(r.e)+" min"}</td><td>${al?`<button class="btn" data-n="${r.z.n}">Collect</button>`:""}</td></tr>`}).join(""):'<tr><td colspan="5">Waiting for readings. Start the simulator, send a test reading, or connect an API.</td></tr>';
+ $("sim").querySelectorAll("button").forEach(b=>b.onclick=()=>{hist[b.dataset.n]=[];delete alerted[b.dataset.n];ingest({zone:b.dataset.n,fill:5})})}
+function showAlerts(){const n=alerts.filter(a=>!a.ack).length;$("abadge").textContent=n;$("alv").textContent=S.alert;$("alt").value=S.alert;
+ $("alog").innerHTML=alerts.length?alerts.slice(0,30).map(a=>`<div class="al ${a.lvl} ${a.ack?"ack":""}"><small>${tm(a.t)}</small><span><b>${a.zone}</b>: ${a.msg}</span>${a.ack?"":`<button class="btn" data-id="${a.id}">Acknowledge</button>`}</div>`).join(""):'<div class="note">No alerts yet. They appear here when a bin reaches the threshold or is predicted to overflow within 30 minutes.</div>';
+ const u=alerts.filter(a=>!a.ack),bn=$("banner");bn.hidden=!u.length;if(u.length)bn.textContent=`⚠ ${u.length} unacknowledged alert${u.length>1?"s":""}. Latest: ${u[0].zone}, ${u[0].msg}`}
+$("alog").onclick=e=>{const id=e.target.dataset.id;if(id){alerts.find(a=>a.id==id).ack=true;showAlerts()}};
+$("ackall").onclick=()=>{alerts.forEach(a=>a.ack=true);showAlerts()};
+$("clrlog").onclick=()=>{alerts.length=0;showAlerts()};
+$("alt").oninput=e=>{S.alert=+e.target.value;save();S.z.forEach(z=>{if(fill[z.n]!=null)check(z,fill[z.n])});sim()};
+S.z.forEach((z,i)=>$("tz").add(new Option(z.n,z.n)));
+$("send").onclick=()=>{ingest({zone:$("tz").value,fill:$("tf").value});st("Test reading sent through pushReading(). This is manual input, not a sensor.")};
+function stop(){clearInterval(timer);clearInterval(poll);timer=poll=null;$("run").textContent="▶ Start simulator"}
+$("run").onclick=()=>{if(timer){stop();st("Simulator paused.");return}
+ stop();Object.keys(hist).forEach(k=>delete hist[k]);clock=Date.now();$("run").textContent="⏸ Pause simulator";st("SIMULATED data (1 second = 3 minutes). No physical sensors are connected.");
+ S.z.filter(z=>z.v[4]>=S.sens).forEach(z=>{if(fill[z.n]==null)ingest({zone:z.n,fill:init(z)})});
+ timer=setInterval(()=>{clock+=180000;S.z.forEach(z=>{if(fill[z.n]!=null&&z.v[4]>=S.sens)ingest({zone:z.n,fill:Math.min(100,fill[z.n]+rate(z)*3)})})},1000)};
+async function pull(){try{const r=await fetch($("url").value.trim());if(!r.ok)throw new Error("HTTP "+r.status);let j=await r.json();j=Array.isArray(j)?j:j.readings||[];let n=0;
+ j.forEach(x=>{if(ingest({zone:x.zone||x.bin,fill:x.fill??x.level,time:x.time||x.timestamp}))n++});st(`API: ${n} readings received at ${tm(Date.now())}`)}
+ catch(e){st("Could not read the API ("+e.message+"). The address may be wrong, or the server must allow browser access (CORS). Pages with restricted network access cannot call outside servers.")}}
+$("conn").onclick=()=>{if(!$("url").value.trim()){st("Type your API address first. No physical sensors or cloud service are connected yet.");return}
+ stop();Object.keys(hist).forEach(k=>delete hist[k]);st("Connecting to the API...");pull();poll=setInterval(pull,Math.max(2,+$("ivl").value||10)*1000)};
+st("No physical sensors are connected yet. Use the simulator, send a test reading, or connect an API.");showAlerts();
+matchMedia("(prefers-color-scheme:dark)").addEventListener?.("change",draw);
+draw();
+</script></body></html>
