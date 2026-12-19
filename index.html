@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LU Campus Waste Management Analytics</title>
+<title>LU Green Campus – Smart Waste Management Platform</title>
+<meta name="claude:search" content="Smart campus waste management prototype for a university. Students report waste issues and learn segregation; sanitation staff view proxy-based zone priority charts, what-if analysis, simulated sensor alerts and CSV export. English and Hindi. Forest green sustainability dashboard.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fff;--fg:#1a1a1a;--navy:#1F497D;--mut:#5b6573;--line:#d0d4da;--card:#fff;--soft:#f3f6fa;--b:#4F81BD;--r:#C0504D;--g:#9BBB59;--warn:#fdecea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181e;--fg:#e8ebef;--navy:#8fb4e3;--mut:#9aa5b3;--line:#323a45;--card:#1b2028;--soft:#222831;--warn:#3a2224}}
-:root[data-theme="dark"]{--bg:#14181e;--fg:#e8ebef;--navy:#8fb4e3;--mut:#9aa5b3;--line:#323a45;--card:#1b2028;--soft:#222831;--warn:#3a2224}
+--bg:#F6F8F4;--fg:#1b2a21;--navy:#1F5B3A;--mut:#4d5f54;--line:#c5d2c6;--card:#fff;--soft:#E8EFE6;--b:#2D6A4F;--r:#B4533C;--g:#6B9A7A;--warn:#FBEAE4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--fg:#e6efe8;--navy:#8fd1a8;--mut:#a3b5a9;--line:#2f4037;--card:#16221b;--soft:#1d2c23;--b:#2F7D58;--warn:#3a2420}}
+:root[data-theme="dark"]{--bg:#101a14;--fg:#e6efe8;--navy:#8fd1a8;--mut:#a3b5a9;--line:#2f4037;--card:#16221b;--soft:#1d2c23;--b:#2F7D58;--warn:#3a2420}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px Calibri,Carlito,"Segoe UI",Arial,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
@@ -41,13 +42,13 @@ tr.alert td{background:var(--warn)}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px}
 .banner{background:var(--warn);border:1px solid var(--r);color:var(--fg);padding:8px 12px;border-radius:4px;margin-bottom:12px;font-weight:700}
 .al{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-left:4px solid var(--r);background:var(--warn);margin:5px 0;border-radius:3px}
-.al.threshold,.al.predicted{border-color:#F79646}.al.ack{opacity:.55;background:var(--soft);border-color:var(--line)}
+.al.threshold,.al.predicted{border-color:#C99A2E}.al.ack{opacity:.55;background:var(--soft);border-color:var(--line)}
 .al small{color:var(--mut)}input[type=text],input[type=number]{border:1px solid var(--line);background:var(--card);padding:4px 6px;border-radius:4px}
 
 /* ===== Form-field visibility fix (colours only; layout untouched) ===== */
 :root{--field-bg:#fff;--field-fg:#1a1a1a;--field-ph:#6b7380;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-bg:#222831;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}}
-:root[data-theme="dark"]{--field-bg:#222831;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-bg:#1d2c23;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}}
+:root[data-theme="dark"]{--field-bg:#1d2c23;--field-fg:#f2f4f7;--field-ph:#a9b3c1;color-scheme:dark}
 select,input[type=text],input[type=number],input[type=search],input[type=url],textarea{
 background-color:var(--field-bg);color:var(--field-fg);-webkit-text-fill-color:var(--field-fg);border:1px solid var(--line);caret-color:var(--field-fg)}
 select{padding:4px 6px;border-radius:4px}
@@ -69,29 +70,74 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--field-fg);-webkit-box-shado
 .ok{background:var(--soft);border:1px solid var(--g);padding:8px;border-radius:4px;margin-top:8px}
 .map{border:2px dashed var(--line);border-radius:6px;min-height:200px;display:grid;place-items:center;text-align:center;padding:16px;background:var(--soft);color:var(--mut)}
 .st{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin:2px;border:1px solid var(--line)}
-.w{background:#9BBB59;color:#111;border-color:#9BBB59}.s{background:#F79646;color:#111;border-color:#F79646}.f{color:var(--mut)}
+.w{background:#6B9A7A;color:#111;border-color:#6B9A7A}.s{background:#C99A2E;color:#111;border-color:#C99A2E}.f{color:var(--mut)}
 [lang=hi] body,[lang=hi] button,[lang=hi] input,[lang=hi] select,[lang=hi] textarea{font-family:"Noto Sans Devanagari","Nirmala UI",Mangal,Kohinoor Devanagari,Calibri,sans-serif}
-</style></head><body><div class="top"><b>♻️ LU Green Campus</b>
-<button class="btn" data-v="home">🏠 Home</button><button class="btn" data-v="student">🎓 Student View</button><button class="btn" data-v="staff">🧹 Sanitation Staff View</button>
-<span aria-hidden="true">🌐</span><button class="btn" data-l="en">English</button><button class="btn" data-l="hi">हिन्दी</button></div>
-<div class="wrap" id="home"><div class="hero"><h1>LU Green Campus – Smart Waste Management Platform</h1><div class="sub">Choose your view</div></div>
+
+/* ===== Green Campus theme (v3) ===== */
+:root{--errc:#9c3a25}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--errc:#ff9f88}}
+body{line-height:1.45}h1,.box h2.sec{font-family:Georgia,"Times New Roman",serif}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}.wrap:focus{outline:none}
+.skip{position:absolute;left:-999px;top:0;background:var(--b);color:#fff;padding:8px 12px;z-index:50}.skip:focus{left:8px;top:8px}
+.top{background:#1F5B3A;border-color:#14402B;color:#fff}.top>b{color:#fff}.top .btn{background:transparent;color:#fff;border-color:#ffffff88}.top .btn:hover{background:#ffffff26}
+.top .btn[aria-pressed=true]{background:#fff;color:#14402B;border-color:#fff}.top :focus-visible{outline-color:#fff}
+.nv,.lg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mt{display:none}
+@media(max-width:700px){.mt{display:inline-block}.nv{display:none;width:100%;flex-direction:column;align-items:stretch}.nv.open{display:flex}.row{grid-template-columns:100px 1fr 30px}.kpi span{font-size:26px}.cv{height:260px}}
+.hero{background:linear-gradient(135deg,#1F5B3A,#2D6A4F);border-radius:8px;padding:30px 18px;margin-top:6px}.hero h1,.hero .sub{color:#fff}
+.go .box{border-top:5px solid var(--b)}.go .box:hover{border-top-color:var(--g)}
+.leg{display:grid;gap:8px}.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:10px 0}
+.di{border:1px solid var(--line);border-left:5px solid var(--g);background:var(--soft);padding:8px 10px;border-radius:4px}.di dt{font-weight:700;color:var(--navy)}.di dd{margin:4px 0 0}
+.st.l{background:#DDE7DA;border-color:#6B9A7A;color:#14402B}.st.px{background:#E8EFE6;border-color:#6B9A7A;color:#14402B}.st.pd{background:#FBEAE4;border-color:#B4533C;color:#7a2e1c}
+.box h2 .st{margin-left:8px;vertical-align:middle}.btn.pri{background:var(--b);border-color:var(--b);color:#fff}.btn.pri:hover{background:#1F5B3A}
+.frm label{font-weight:700}.err{color:var(--errc);font-size:13px}
+.ribbon{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--g);border-left:5px solid var(--g);padding:8px 12px;border-radius:4px;margin-bottom:10px}
+.dstat{font-weight:700;color:var(--navy);margin:0 0 4px}.dstat.ed{color:#fff;background:var(--r);padding:6px 10px;border-radius:4px}
+.subnav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:var(--hh,52px);z-index:10;background:var(--bg);padding:6px 0;margin-bottom:8px}
+.subnav a{white-space:nowrap;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--navy);text-decoration:none}.subnav a:hover{background:var(--soft)}
+#st-over,#st-ana,#alerts,#st-what,#st-sens,#dts{scroll-margin-top:calc(var(--hh,52px) + 56px)}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.foot{max-width:1180px;margin:0 auto;padding:16px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style></head><body><a class="skip" href="#home" id="skip">Skip to main content</a>
+<header class="top"><b class="brand"><span aria-hidden="true">♻️</span> LU Green Campus</b>
+<button class="btn mt" id="mt" aria-expanded="false" aria-controls="nv">☰ Menu</button>
+<nav class="nv" id="nv" aria-label="Main"><button class="btn" data-v="home">🏠 Home</button><button class="btn" data-v="student">🎓 Student View</button><button class="btn" data-v="staff">🧹 Sanitation Staff View</button>
+<span class="lg" role="group" aria-label="Language"><span aria-hidden="true">🌐</span><button class="btn" data-l="en">English</button><button class="btn" data-l="hi">हिन्दी</button></span></nav></header>
+<div class="wrap" id="home" tabindex="-1"><div class="hero"><h1>LU Green Campus – Smart Waste Management Platform</h1><div class="sub">Choose your view</div></div>
 <div class="go"><button class="box" data-v="student"><span class="big">🎓</span><h2>Student View</h2><div class="note">Report issues, find dustbins, learn waste segregation</div></button>
 <button class="box" data-v="staff"><span class="big">🧹</span><h2>Sanitation Staff View</h2><div class="note">Priority analysis, sensor monitoring, alerts</div></button></div>
-<div class="box"><b>What is real in this prototype</b><div><span class="st w">Working</span> Charts, what-if analysis, alerts, CSV export, local saving, language switch<br><span class="st s">Simulated</span> Sensor readings and manual test readings<br><span class="st f">Future</span> Real IoT sensors, backend reporting, verified bin map and live bin status</div></div></div>
-<div class="wrap" id="student" hidden><h1>Student View</h1><div class="sub">Help keep our campus clean</div>
+<div class="box"><h2 class="sec">What is real in this prototype</h2><div class="leg">
+<div><span class="st w">Working</span> Charts, what-if analysis, alerts, CSV export, local saving, language switch</div>
+<div><span class="st s">Simulated</span> Sensor readings and manual test readings</div>
+<div><span class="st l">Stored locally</span> Student reports, what-if edits and thresholds (this browser only)</div>
+<div><span class="st f">Future</span> Real IoT sensors, backend reporting, verified bin map and live bin status</div></div></div>
+<section class="box panel" id="dts" aria-labelledby="dtsh" tabindex="-1"><h2 id="dtsh" class="sec">Data Transparency &amp; Update Status</h2>
+<p>The figures in this platform are preliminary proxy values. They are not measured readings and must not be treated as real-time or verified university data.</p>
+<dl class="dl"><div class="di"><dt>Baseline Records</dt><dd>Existing proxy-based zone records (8 zones, 5 proxy parameters, scale 1–5) <span class="st px">Proxy</span></dd></div>
+<div class="di"><dt>Authentic University Data</dt><dd>Awaiting authorised data access <span class="st pd">Pending</span></dd></div>
+<div class="di"><dt>Latest Verified Update</dt><dd>Pending university data <span class="st pd">Pending</span></dd></div>
+<div class="di"><dt>IoT Integration</dt><dd>Planned; physical sensors are not connected <span class="st f">Planned</span></dd></div>
+<div class="di"><dt>Data Reliability</dt><dd>Preliminary proxy-based assessment <span class="st px">Proxy</span></dd></div></dl>
+<div class="note">This section will be updated when authorised university data is received.</div></section></div>
+<div class="wrap" id="student" tabindex="-1" hidden><h1>Student View</h1><div class="sub">Help keep our campus clean</div>
 <div class="bar"><button class="chip" data-s="rep">📝 Report an Issue</button><button class="chip" data-s="loc">📍 Locate Dustbins</button><button class="chip" data-s="learn">📚 Waste Segregation</button></div>
 <div id="s-rep"><div class="box"><div class="banner">Prototype: reports are saved only in this browser. They are NOT sent to university authorities.</div>
-<div class="frm"><select id="rz" aria-label="Zone"><option value="">Select zone</option></select><select id="rc" aria-label="Issue type"><option value="">Select issue type</option></select>
-<textarea id="rd" placeholder="Describe the problem (optional)" maxlength="300"></textarea><button class="btn" id="rsub">Submit Report</button></div><div id="rok" class="ok" hidden></div></div>
-<div class="box panel"><h2>Report history</h2><div class="bar"><button class="btn" id="rcsv">Export reports CSV</button></div><div class="tw"><table><thead><tr><th>Report ID</th><th>Date / time</th><th>Zone</th><th>Issue</th><th>Description</th></tr></thead><tbody id="rhist"></tbody></table></div></div></div>
-<div id="s-loc" hidden><div class="box"><div class="banner">Not active: verified dustbin locations and a live data source are required. No bin locations or status are shown until they are added.</div>
+<form class="frm" id="rform" novalidate><label for="rz">Zone (required)</label><select id="rz" aria-describedby="ezz" required><option value="">Select zone</option></select><div class="err" id="ezz"></div>
+<label for="rc">Issue type (required)</label><select id="rc" aria-describedby="ecc" required><option value="">Select issue type</option></select><div class="err" id="ecc"></div>
+<label for="rd">Description (optional)</label><textarea id="rd" placeholder="Describe the problem (optional)" maxlength="300"></textarea><div class="note" id="cnt">0/300</div>
+<button class="btn pri" type="submit" id="rsub">Submit Report</button></form><div id="rok" class="ok" role="status" hidden></div></div>
+<div class="box panel"><h2>Report history <span class="st l">Stored locally</span></h2><div class="note">Reports shown here exist only in this browser. They are not verified university records.</div><div class="bar"><button class="btn" id="rcsv">Export reports CSV</button></div><div class="tw"><table><thead><tr><th>Report ID</th><th>Date / time</th><th>Zone</th><th>Issue</th><th>Description</th></tr></thead><tbody id="rhist"></tbody></table></div></div></div>
+<div id="s-loc" hidden><div class="box"><h2>Locate Dustbins <span class="st pd">Awaiting verified location data</span></h2><div class="banner">Not active: verified dustbin locations and a live data source are required. No bin locations or status are shown until they are added.</div>
 <div class="bar"><select id="lz" aria-label="Zone"><option value="">All zones</option></select><input type="search" id="lq" placeholder="Search bin ID or zone" aria-label="Search"></div>
 <div class="map" id="map">Campus map placeholder</div>
 <div class="note"><span class="st f">General</span><span class="st f">Wet waste</span><span class="st f">Dry waste</span> Future bin types · Status: not connected</div><div id="binlist"></div></div></div>
 <div id="s-learn" hidden><div class="cats" id="cats"></div></div></div>
-<div class="wrap" id="staff" hidden>
+<div class="wrap" id="staff" tabindex="-1" hidden>
 <h1>LU Campus Waste Management Analytics</h1>
-<div class="sub">proposed smart waste management with iot intervention</div>
+<div class="sub">Proposed smart waste management with IoT intervention (planned)</div>
+<nav class="subnav" aria-label="Staff sections"><a href="#st-over">Overview</a><a href="#st-ana">Analysis</a><a href="#alerts">Alerts</a><a href="#st-what">What-if</a><a href="#st-sens">Sensors</a></nav>
+<div class="ribbon" role="note"><span class="st px">Proxy data</span><span>Preliminary proxy-based values, not measured campus readings. Simulated and test readings are not from physical sensors.</span><button class="btn" data-go="dts">View data status</button></div>
+<div id="dstat" class="dstat"></div><div class="note" id="how"></div>
+<div id="cfail" class="banner" hidden>Charts could not be loaded (check your internet connection). The data table below shows the same values.</div>
 <div id="banner" class="banner" role="alert" hidden></div>
 
 <div class="bar" id="catbar"><span class="lbl">Priority:</span></div>
@@ -100,48 +146,50 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--field-fg);-webkit-box-shado
 <button class="btn" id="csv">Export CSV</button>
 <button class="btn" id="reset">Reset to workbook values</button></div>
 
-<div class="cards">
-<div class="kpi"><b>Total Zone</b><span id="k1"></span></div>
-<div class="kpi"><b>high priority zone</b><span id="k2"></span></div>
+<div class="cards" id="st-over">
+<div class="kpi"><b>Total zones</b><span id="k1"></span></div>
+<div class="kpi"><b>High-priority zones</b><span id="k2"></span></div>
 <div class="kpi"><b>Avg priority score</b><span id="k3"></span></div>
-<div class="kpi"><b>sensor recommended zone</b><span id="k4"></span><small id="k4s"></small></div>
+<div class="kpi"><b>Sensor-recommended zones</b><span id="k4"></span><small id="k4s"></small></div>
 </div>
 
-<div class="grid">
-<div class="box"><h2>Campus Zone Waste Management Priority</h2><div class="cv"><canvas id="c1"></canvas></div></div>
-<div class="box"><h2>Campus Footfall Vs Infrastructure Gap</h2><div class="cv"><canvas id="c2"></canvas></div></div>
-<div class="box"><h2>Waste Management Priority Distribution</h2><div class="cv"><canvas id="c3"></canvas></div></div>
-<div class="box"><h2>Proposed Smart-Bin Sensor Suitability by Zone</h2><div class="cv"><canvas id="c4"></canvas></div></div>
+<div class="grid" id="st-ana">
+<div class="box"><h2>Campus Zone Waste Management Priority <span class="st px">Proxy data</span></h2><div class="cv"><canvas id="c1" role="img" aria-label="Bar chart of priority score by campus zone (proxy data)"></canvas></div></div>
+<div class="box"><h2>Campus Footfall Vs Infrastructure Gap <span class="st px">Proxy data</span></h2><div class="cv"><canvas id="c2" role="img" aria-label="Bar chart comparing footfall and infrastructure gap proxies by zone"></canvas></div></div>
+<div class="box"><h2>Waste Management Priority Distribution <span class="st px">Proxy data</span></h2><div class="cv"><canvas id="c3" role="img" aria-label="Pie chart of zones by priority level (proxy data)"></canvas></div></div>
+<div class="box"><h2>Proposed Smart-Bin Sensor Suitability by Zone <span class="st px">Proxy data</span></h2><div class="cv"><canvas id="c4" role="img" aria-label="Bar chart of smart-bin sensor suitability by zone (proxy data)"></canvas></div></div>
 </div>
 
-<div class="box panel" id="alerts"><h2>Alerts &amp; notifications <span class="tag" id="abadge" style="background:#C0504D">0</span></h2>
+<details class="box panel" id="dtab"><summary>View chart data as a table</summary><div class="tw"><table><thead><tr><th>Zone</th><th>Footfall</th><th>Waste generation</th><th>Overflow risk</th><th>Infrastructure gap</th><th>Sensor suitability</th><th>Priority score</th><th>Priority</th></tr></thead><tbody id="dtb"></tbody></table></div></details>
+<div class="box panel" id="alerts"><h2>Alerts &amp; notifications <span class="tag" id="abadge" style="background:#B4533C">0</span></h2>
 <div class="bar"><label>Alert when fill ≥ <b id="alv"></b>%</label><input type="range" id="alt" min="50" max="100" step="5" aria-label="Alert threshold">
 <label><input type="checkbox" id="snd"> Sound</label><button class="btn" id="ackall">Acknowledge all</button><button class="btn" id="clrlog">Clear log</button></div>
-<div id="alog"></div></div>
+<div class="note">Alerts are triggered only by simulated, test or API readings, never by verified campus data.</div><div id="alog"></div></div>
 
 <div class="two">
-<div class="box panel"><h2>What-if: edit a zone's proxy scores</h2>
+<div class="box panel" id="st-what"><h2>What-if: edit a zone's proxy scores</h2>
 <select id="zsel" aria-label="Zone"></select>
 <div id="sliders"></div>
 <div class="res" id="res"></div>
-<div class="row" style="grid-template-columns:130px 1fr 40px"><span>High ≥</span><input type="range" id="hi" min="2" max="5" step="0.1"><span id="hiv"></span></div>
-<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Medium ≥</span><input type="range" id="med" min="1" max="4" step="0.1"><span id="medv"></span></div>
-<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Sensor if ≥</span><input type="range" id="sens" min="1" max="5" step="1"><span id="sensv"></span></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>High ≥</span><input type="range" id="hi" aria-label="High priority threshold" min="2" max="5" step="0.1"><span id="hiv"></span></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Medium ≥</span><input type="range" id="med" aria-label="Medium priority threshold" min="1" max="4" step="0.1"><span id="medv"></span></div>
+<div class="row" style="grid-template-columns:130px 1fr 40px"><span>Sensor if ≥</span><input type="range" id="sens" aria-label="Sensor suitability threshold" min="1" max="5" step="1"><span id="sensv"></span></div><div class="note">The Medium threshold always stays below the High threshold. Default thresholds: High 3.5, Medium 2.5.</div>
 <div class="note">Scores are representative proxies (1–5), not measured LU readings. Edits and thresholds recalculate every card and chart and are remembered in this browser.</div></div>
 
-<div class="box panel"><h2>Live sensor monitoring</h2>
+<div class="box panel" id="st-sens"><h2>Sensor Simulator & Test Readings (simulated) <span class="st s">Simulated</span></h2><div class="note">All readings here are simulated or manually entered. They are not measured campus data and not from physical sensors.</div>
 <div class="res" id="srcst"></div>
 <div class="bar"><button class="btn" id="run">▶ Start simulator</button><span class="note">Demo data only</span></div>
-<div class="bar"><input type="text" id="url" placeholder="https://your-cloud-api/readings" style="flex:1;min-width:170px" aria-label="API endpoint"><input type="number" id="ivl" min="2" value="10" style="width:62px" aria-label="Seconds between checks"><button class="btn" id="conn">Connect API</button></div>
+<div class="bar"><input type="text" id="url" placeholder="https://your-cloud-api/readings" style="flex:1;min-width:170px" aria-label="API endpoint"><input type="number" id="ivl" min="2" value="10" style="width:62px" aria-label="Seconds between checks"><button class="btn" id="conn">Connect API</button></div><div class="note">The API box is an experimental test interface. It is not an IoT integration: no physical sensors, cloud service or backend exist yet.</div>
 <div class="bar"><select id="tz" aria-label="Zone"></select><input type="number" id="tf" min="0" max="100" value="85" style="width:68px" aria-label="Fill %"><button class="btn" id="send">Send test reading</button></div>
 <div class="tw"><table><thead><tr><th>Zone</th><th>Fill</th><th></th><th>Overflow in</th><th></th></tr></thead><tbody id="sim"></tbody></table></div>
 <div class="note">Every source (simulator, test reading, API) feeds the same function, <code>pushReading({zone, fill})</code>. A real ESP32 sensor would use that same route later.</div></div>
 </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<footer class="foot">Academic prototype. All figures are preliminary proxy values, not verified Lucknow University data.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><script>if(typeof Chart==="undefined"){window.Chart=function(c,cfg){this.data=cfg.data;this.options=cfg.options||{};this.update=this.resize=function(){}};window.Chart.defaults={font:{}};window.CHARTFAIL=1}</script>
 <script>
-var lang="en",lastSt=[];const HI={"LU Campus Waste Management Analytics": "एलयू कैंपस कचरा प्रबंधन विश्लेषण", "proposed smart waste management with iot intervention": "आईओटी आधारित प्रस्तावित स्मार्ट कचरा प्रबंधन", "Priority:": "प्राथमिकता:", "All": "सभी", "High": "उच्च प्राथमिकता", "Medium": "मध्यम प्राथमिकता", "Low": "निम्न प्राथमिकता", "Zone filter: all zones (click any bar to focus a zone)": "ज़ोन फ़िल्टर: सभी ज़ोन (किसी ज़ोन को चुनने के लिए बार पर क्लिक करें)", "Zone filter: {0}": "ज़ोन फ़िल्टर: {0}", "Clear filters": "फ़िल्टर हटाएं", "Export CSV": "CSV एक्सपोर्ट करें", "Reset to workbook values": "मूल मानों पर रीसेट करें", "Total Zone": "कुल ज़ोन", "high priority zone": "उच्च प्राथमिकता वाले ज़ोन", "Avg priority score": "औसत प्राथमिकता स्कोर", "sensor recommended zone": "सेंसर के लिए सुझाए गए ज़ोन", "suitability ≥ {0}": "उपयुक्तता ≥ {0}", "Campus Zone Waste Management Priority": "कैंपस ज़ोन के अनुसार कचरा प्रबंधन प्राथमिकता", "Campus Footfall Vs Infrastructure Gap": "कैंपस में आवाजाही बनाम सुविधाओं की कमी", "Waste Management Priority Distribution": "कचरा प्रबंधन प्राथमिकता का वितरण", "Proposed Smart-Bin Sensor Suitability by Zone": "ज़ोन के अनुसार स्मार्ट-बिन सेंसर की उपयुक्तता", "Priority score (mean)": "प्राथमिकता स्कोर (औसत)", "Smart sensor suitability (1-5)": "स्मार्ट सेंसर उपयुक्तता (1-5)", "Footfall proxy": "आवाजाही (अनुमानित)", "Infrastructure gap proxy": "सुविधाओं की कमी (अनुमानित)", "Alerts & notifications": "चेतावनियां और सूचनाएं", "Alert when fill ≥": "चेतावनी तब जब भराव ≥", "Sound": "आवाज़", "Acknowledge all": "सभी स्वीकार करें", "Clear log": "लॉग साफ़ करें", "Acknowledge": "स्वीकार करें", "Collect": "कचरा उठाएं", "What-if: edit a zone's proxy scores": "क्या होगा अगर: ज़ोन के अनुमानित स्कोर बदलें", "High ≥": "उच्च ≥", "Medium ≥": "मध्यम ≥", "Sensor if ≥": "सेंसर यदि ≥", "Scores are representative proxies (1–5), not measured LU readings. Edits and thresholds recalculate every card and chart and are remembered in this browser.": "ये स्कोर अनुमानित हैं (1–5), एलयू के मापे हुए आंकड़े नहीं। बदलाव करने पर सभी कार्ड और चार्ट फिर से बनते हैं और इस ब्राउज़र में सुरक्षित रहते हैं।", "Live sensor monitoring": "लाइव सेंसर निगरानी", "▶ Start simulator": "▶ सिमुलेटर शुरू करें", "⏸ Pause simulator": "⏸ सिमुलेटर रोकें", "Demo data only": "केवल डेमो डेटा", "Connect API": "API जोड़ें", "Send test reading": "टेस्ट रीडिंग भेजें", "Zone": "ज़ोन", "Fill": "भराव", "Overflow in": "भरने में समय", "overflow": "भर गया", "{0} min": "{0} मिनट", "Every source (simulator, test reading, API) feeds the same function,": "हर स्रोत (सिमुलेटर, टेस्ट रीडिंग, API) एक ही फ़ंक्शन को डेटा भेजता है:", ". A real ESP32 sensor would use that same route later.": "। असली ESP32 सेंसर भी बाद में यही रास्ता अपनाएगा।", "Priority score": "प्राथमिकता स्कोर", "sensor recommended": "सेंसर सुझाया गया", "sensor not recommended": "सेंसर आवश्यक नहीं", "Footfall": "आवाजाही", "Waste generation": "कचरा उत्पादन", "Overflow risk": "कूड़ेदान भरने का जोखिम", "Infrastructure gap": "सुविधाओं की कमी", "Sensor suitability": "सेंसर उपयुक्तता", "Academic Block / Classrooms": "अकादमिक ब्लॉक / कक्षाएं", "Library": "पुस्तकालय", "Canteen / Cafeteria": "कैंटीन / कैफेटेरिया", "Hostel / Residential": "छात्रावास / आवासीय क्षेत्र", "Labs / Workshops": "प्रयोगशालाएं / वर्कशॉप", "Administrative Offices": "प्रशासनिक कार्यालय", "Main Entry / Visitor Area": "मुख्य प्रवेश / आगंतुक क्षेत्र", "Gardens / Outdoor Areas": "बगीचे / खुले क्षेत्र", "Bin is full: overflow": "कूड़ेदान भर गया है: ओवरफ्लो", "Fill reached {0}% (limit {1}%)": "भराव {0}% तक पहुंचा (सीमा {1}%)", "Predicted overflow in about {0} min": "लगभग {0} मिनट में कूड़ेदान भरने का अनुमान", "⚠ {0} unacknowledged alert. Latest: {1}, {2}": "⚠ {0} अस्वीकृत चेतावनी। ताज़ा: {1}, {2}", "⚠ {0} unacknowledged alerts. Latest: {1}, {2}": "⚠ {0} अस्वीकृत चेतावनियां। ताज़ा: {1}, {2}", "No alerts yet. They appear here when a bin reaches the threshold or is predicted to overflow within 30 minutes.": "अभी कोई चेतावनी नहीं। जब कूड़ेदान सीमा तक भरेगा या 30 मिनट में भरने का अनुमान होगा, तब यहां दिखेगी।", "Waiting for readings. Start the simulator, send a test reading, or connect an API.": "रीडिंग का इंतज़ार है। सिमुलेटर शुरू करें, टेस्ट रीडिंग भेजें या API जोड़ें।", "No physical sensors are connected yet. Use the simulator, send a test reading, or connect an API.": "अभी कोई असली सेंसर जुड़ा नहीं है। सिमुलेटर चलाएं, टेस्ट रीडिंग भेजें या API जोड़ें।", "Test reading sent through pushReading(). This is manual input, not a sensor.": "टेस्ट रीडिंग pushReading() से भेजी गई। यह हाथ से डाला गया डेटा है, सेंसर का नहीं।", "Simulator paused.": "सिमुलेटर रुका हुआ है।", "SIMULATED data (1 second = 3 minutes). No physical sensors are connected.": "नकली (सिम्युलेटेड) डेटा (1 सेकंड = 3 मिनट)। कोई असली सेंसर जुड़ा नहीं है।", "API: {0} readings received at {1}": "API: {1} बजे {0} रीडिंग मिलीं", "Connecting to the API...": "API से जुड़ रहे हैं...", "Could not read the API ({0}). The address may be wrong, or the server must allow browser access (CORS). Pages with restricted network access cannot call outside servers.": "API नहीं पढ़ सके ({0})। पता गलत हो सकता है, या सर्वर को ब्राउज़र एक्सेस (CORS) की अनुमति देनी होगी। सीमित नेटवर्क वाले पेज बाहरी सर्वर से नहीं जुड़ सकते।", "Type your API address first. No physical sensors or cloud service are connected yet.": "पहले अपना API पता लिखें। अभी कोई असली सेंसर या क्लाउड सेवा जुड़ी नहीं है।", "🏠 Home": "🏠 होम", "🎓 Student View": "🎓 छात्र दृश्य", "🧹 Sanitation Staff View": "🧹 सफ़ाई कर्मचारी दृश्य", "Student View": "छात्र दृश्य", "Sanitation Staff View": "सफ़ाई कर्मचारी दृश्य", "LU Green Campus – Smart Waste Management Platform": "एलयू ग्रीन कैंपस – स्मार्ट कचरा प्रबंधन प्लेटफ़ॉर्म", "Choose your view": "अपना दृश्य चुनें", "Report issues, find dustbins, learn waste segregation": "समस्या बताएं, कूड़ेदान खोजें, कचरा अलग करना सीखें", "Priority analysis, sensor monitoring, alerts": "प्राथमिकता विश्लेषण, सेंसर निगरानी, चेतावनियां", "What is real in this prototype": "इस प्रोटोटाइप में क्या असली है", "Working": "चालू", "Simulated": "नकली (सिम्युलेटेड)", "Future": "भविष्य में", "Charts, what-if analysis, alerts, CSV export, local saving, language switch": "चार्ट, क्या-होगा-अगर विश्लेषण, चेतावनियां, CSV एक्सपोर्ट, स्थानीय सेव, भाषा बदलना", "Sensor readings and manual test readings": "सेंसर रीडिंग और हाथ से डाली गई टेस्ट रीडिंग", "Real IoT sensors, backend reporting, verified bin map and live bin status": "असली IoT सेंसर, बैकएंड रिपोर्टिंग, जांचा हुआ कूड़ेदान नक्शा और लाइव स्थिति", "Help keep our campus clean": "हमारे कैंपस को साफ़ रखने में मदद करें", "📝 Report an Issue": "📝 समस्या की रिपोर्ट करें", "📍 Locate Dustbins": "📍 कूड़ेदान खोजें", "📚 Waste Segregation": "📚 कचरे का पृथक्करण", "Prototype: reports are saved only in this browser. They are NOT sent to university authorities.": "प्रोटोटाइप: रिपोर्ट केवल इसी ब्राउज़र में सेव होती हैं। ये विश्वविद्यालय अधिकारियों को नहीं भेजी जातीं।", "Select zone": "ज़ोन चुनें", "Select issue type": "समस्या का प्रकार चुनें", "Describe the problem (optional)": "समस्या बताएं (वैकल्पिक)", "Submit Report": "रिपोर्ट जमा करें", "Overflowing dustbin": "कूड़ेदान भरकर बाहर गिर रहा है", "Missing dustbin": "कूड़ेदान नहीं है", "Improper waste segregation": "कचरा गलत तरीके से अलग किया गया", "Unclean campus area": "कैंपस का क्षेत्र गंदा है", "Other": "अन्य", "Report saved on this device as {0}. Prototype only: it has NOT been sent to university authorities.": "रिपोर्ट इस डिवाइस पर {0} के रूप में सेव हुई। केवल प्रोटोटाइप: यह विश्वविद्यालय अधिकारियों को नहीं भेजी गई है।", "Please select a zone and an issue type.": "कृपया ज़ोन और समस्या का प्रकार चुनें।", "Report history": "रिपोर्ट इतिहास", "Export reports CSV": "रिपोर्ट CSV एक्सपोर्ट करें", "Report ID": "रिपोर्ट आईडी", "Date / time": "दिनांक / समय", "Issue": "समस्या", "Description": "विवरण", "No reports yet.": "अभी कोई रिपोर्ट नहीं।", "Not active: verified dustbin locations and a live data source are required. No bin locations or status are shown until they are added.": "चालू नहीं: इसके लिए जांचे हुए कूड़ेदान स्थान और लाइव डेटा स्रोत चाहिए। जब तक ये जोड़े नहीं जाते, कोई स्थान या स्थिति नहीं दिखाई जाएगी।", "All zones": "सभी ज़ोन", "Search bin ID or zone": "कूड़ेदान आईडी या ज़ोन खोजें", "Search": "खोजें", "Campus map placeholder": "कैंपस नक्शे की जगह (प्लेसहोल्डर)", "General": "सामान्य", "Wet waste": "गीला कचरा", "Dry waste": "सूखा कचरा", "Future bin types · Status: not connected": "भविष्य के कूड़ेदान प्रकार · स्थिति: जुड़ा नहीं है", "No verified bins to show.": "दिखाने के लिए कोई जांचा हुआ कूड़ेदान नहीं है।", "Wet Waste": "गीला कचरा", "Food scraps and other waste that rots quickly.": "खाने के बचे हिस्से और वह कचरा जो जल्दी सड़ जाता है।", "Examples: vegetable peels, leftover food, tea leaves": "उदाहरण: सब्ज़ी के छिलके, बचा खाना, चायपत्ती", "Use a wet-waste bin or compost. Do not mix with dry waste.": "गीले कचरे के डिब्बे या खाद गड्ढे में डालें। सूखे कचरे में न मिलाएं।", "Dry Waste": "सूखा कचरा", "Clean, dry waste that does not rot.": "साफ़, सूखा कचरा जो सड़ता नहीं।", "Examples: paper, cardboard, wrappers": "उदाहरण: कागज़, गत्ता, रैपर", "Use a dry-waste bin. Keep it clean and dry.": "सूखे कचरे के डिब्बे में डालें। इसे साफ़ और सूखा रखें।", "Recyclable Waste": "रीसायकल होने वाला कचरा", "Clean items that can be made into new products.": "साफ़ चीज़ें जिनसे नया सामान बन सकता है।", "Examples: plastic bottles, glass, cans, newspapers": "उदाहरण: प्लास्टिक की बोतलें, कांच, डिब्बे, अख़बार", "Empty, rinse and dry, then put in a recycling bin.": "खाली करें, धोकर सुखाएं, फिर रीसायकल डिब्बे में डालें।", "E-Waste": "ई-कचरा", "Old electronics and their accessories.": "पुराने इलेक्ट्रॉनिक सामान और उनके एक्सेसरी।", "Examples: batteries, chargers, earphones, old phones": "उदाहरण: बैटरी, चार्जर, ईयरफ़ोन, पुराने फ़ोन", "Never use a normal bin. Give to an authorised e-waste collection point.": "सामान्य डिब्बे में न डालें। अधिकृत ई-कचरा संग्रह केंद्र में दें।", "Hazardous Waste": "खतरनाक कचरा", "Waste that can harm people or the environment.": "वह कचरा जो लोगों या पर्यावरण को नुकसान पहुंचा सकता है।", "Examples: medicines, chemicals, paint, sharp objects, lab waste": "उदाहरण: दवाइयां, रसायन, पेंट, नुकीली चीज़ें, प्रयोगशाला का कचरा", "Keep separate and sealed. Hand over to staff or the lab in-charge.": "अलग और बंद रखें। सफ़ाई कर्मचारी या लैब प्रभारी को सौंपें।", "Disposal:": "निपटान:"};
-const RV={};for(const k in HI)RV[HI[k]]=k;
+var lang="en",lastSt=[];const HI={"LU Campus Waste Management Analytics": "एलयू कैंपस कचरा प्रबंधन विश्लेषण", "Proposed smart waste management with IoT intervention (planned)": "आईओटी आधारित प्रस्तावित स्मार्ट कचरा प्रबंधन (योजनाबद्ध)", "Priority:": "प्राथमिकता:", "All": "सभी", "High": "उच्च प्राथमिकता", "Medium": "मध्यम प्राथमिकता", "Low": "निम्न प्राथमिकता", "Zone filter: all zones (click any bar to focus a zone)": "ज़ोन फ़िल्टर: सभी ज़ोन (किसी ज़ोन को चुनने के लिए बार पर क्लिक करें)", "Zone filter: {0}": "ज़ोन फ़िल्टर: {0}", "Clear filters": "फ़िल्टर हटाएं", "Export CSV": "CSV एक्सपोर्ट करें", "Reset to workbook values": "मूल मानों पर रीसेट करें", "Total zones": "कुल ज़ोन", "High-priority zones": "उच्च प्राथमिकता वाले ज़ोन", "Avg priority score": "औसत प्राथमिकता स्कोर", "Sensor-recommended zones": "सेंसर के लिए सुझाए गए ज़ोन", "suitability ≥ {0}": "उपयुक्तता ≥ {0}", "Campus Zone Waste Management Priority": "कैंपस ज़ोन के अनुसार कचरा प्रबंधन प्राथमिकता", "Campus Footfall Vs Infrastructure Gap": "कैंपस में आवाजाही बनाम सुविधाओं की कमी", "Waste Management Priority Distribution": "कचरा प्रबंधन प्राथमिकता का वितरण", "Proposed Smart-Bin Sensor Suitability by Zone": "ज़ोन के अनुसार स्मार्ट-बिन सेंसर की उपयुक्तता", "Priority score (mean)": "प्राथमिकता स्कोर (औसत)", "Smart sensor suitability (1-5)": "स्मार्ट सेंसर उपयुक्तता (1-5)", "Footfall proxy": "आवाजाही (अनुमानित)", "Infrastructure gap proxy": "सुविधाओं की कमी (अनुमानित)", "Alerts & notifications": "चेतावनियां और सूचनाएं", "Alert when fill ≥": "चेतावनी तब जब भराव ≥", "Sound": "आवाज़", "Acknowledge all": "सभी स्वीकार करें", "Clear log": "लॉग साफ़ करें", "Acknowledge": "स्वीकार करें", "Collect": "कचरा उठाएं", "What-if: edit a zone's proxy scores": "क्या होगा अगर: ज़ोन के अनुमानित स्कोर बदलें", "High ≥": "उच्च ≥", "Medium ≥": "मध्यम ≥", "Sensor if ≥": "सेंसर यदि ≥", "Scores are representative proxies (1–5), not measured LU readings. Edits and thresholds recalculate every card and chart and are remembered in this browser.": "ये स्कोर अनुमानित हैं (1–5), एलयू के मापे हुए आंकड़े नहीं। बदलाव करने पर सभी कार्ड और चार्ट फिर से बनते हैं और इस ब्राउज़र में सुरक्षित रहते हैं।", "Sensor Simulator & Test Readings (simulated)": "सेंसर सिमुलेटर और टेस्ट रीडिंग (नकली)", "▶ Start simulator": "▶ सिमुलेटर शुरू करें", "⏸ Pause simulator": "⏸ सिमुलेटर रोकें", "Demo data only": "केवल डेमो डेटा", "Connect API": "API जोड़ें", "Send test reading": "टेस्ट रीडिंग भेजें", "Zone": "ज़ोन", "Fill": "भराव", "Overflow in": "भरने में समय", "overflow": "भर गया", "{0} min": "{0} मिनट", "Every source (simulator, test reading, API) feeds the same function,": "हर स्रोत (सिमुलेटर, टेस्ट रीडिंग, API) एक ही फ़ंक्शन को डेटा भेजता है:", ". A real ESP32 sensor would use that same route later.": "। असली ESP32 सेंसर भी बाद में यही रास्ता अपनाएगा।", "Priority score": "प्राथमिकता स्कोर", "sensor recommended": "सेंसर सुझाया गया", "sensor not recommended": "सेंसर आवश्यक नहीं", "Footfall": "आवाजाही", "Waste generation": "कचरा उत्पादन", "Overflow risk": "कूड़ेदान भरने का जोखिम", "Infrastructure gap": "सुविधाओं की कमी", "Sensor suitability": "सेंसर उपयुक्तता", "Academic Block / Classrooms": "अकादमिक ब्लॉक / कक्षाएं", "Library": "पुस्तकालय", "Canteen / Cafeteria": "कैंटीन / कैफेटेरिया", "Hostel / Residential": "छात्रावास / आवासीय क्षेत्र", "Labs / Workshops": "प्रयोगशालाएं / वर्कशॉप", "Administrative Offices": "प्रशासनिक कार्यालय", "Main Entry / Visitor Area": "मुख्य प्रवेश / आगंतुक क्षेत्र", "Gardens / Outdoor Areas": "बगीचे / खुले क्षेत्र", "Bin is full: overflow": "कूड़ेदान भर गया है: ओवरफ्लो", "Fill reached {0}% (limit {1}%)": "भराव {0}% तक पहुंचा (सीमा {1}%)", "Predicted overflow in about {0} min": "लगभग {0} मिनट में कूड़ेदान भरने का अनुमान", "⚠ {0} unacknowledged alert. Latest: {1}, {2}": "⚠ {0} अस्वीकृत चेतावनी। ताज़ा: {1}, {2}", "⚠ {0} unacknowledged alerts. Latest: {1}, {2}": "⚠ {0} अस्वीकृत चेतावनियां। ताज़ा: {1}, {2}", "No alerts yet. They appear here when a bin reaches the threshold or is predicted to overflow within 30 minutes.": "अभी कोई चेतावनी नहीं। जब कूड़ेदान सीमा तक भरेगा या 30 मिनट में भरने का अनुमान होगा, तब यहां दिखेगी।", "Waiting for readings. Start the simulator, send a test reading, or connect an API.": "रीडिंग का इंतज़ार है। सिमुलेटर शुरू करें, टेस्ट रीडिंग भेजें या API जोड़ें।", "No physical sensors are connected yet. Use the simulator, send a test reading, or connect an API.": "अभी कोई असली सेंसर जुड़ा नहीं है। सिमुलेटर चलाएं, टेस्ट रीडिंग भेजें या API जोड़ें।", "Test reading sent through pushReading(). This is manual input, not a sensor.": "टेस्ट रीडिंग pushReading() से भेजी गई। यह हाथ से डाला गया डेटा है, सेंसर का नहीं।", "Simulator paused.": "सिमुलेटर रुका हुआ है।", "SIMULATED data (1 second = 3 minutes). No physical sensors are connected.": "नकली (सिम्युलेटेड) डेटा (1 सेकंड = 3 मिनट)। कोई असली सेंसर जुड़ा नहीं है।", "API: {0} readings received at {1}": "API: {1} बजे {0} रीडिंग मिलीं", "Connecting to the API...": "API से जुड़ रहे हैं...", "Could not read the API ({0}). The address may be wrong, or the server must allow browser access (CORS). Pages with restricted network access cannot call outside servers.": "API नहीं पढ़ सके ({0})। पता गलत हो सकता है, या सर्वर को ब्राउज़र एक्सेस (CORS) की अनुमति देनी होगी। सीमित नेटवर्क वाले पेज बाहरी सर्वर से नहीं जुड़ सकते।", "Type your API address first. No physical sensors or cloud service are connected yet.": "पहले अपना API पता लिखें। अभी कोई असली सेंसर या क्लाउड सेवा जुड़ी नहीं है।", "🏠 Home": "🏠 होम", "🎓 Student View": "🎓 छात्र दृश्य", "🧹 Sanitation Staff View": "🧹 सफ़ाई कर्मचारी दृश्य", "Student View": "छात्र दृश्य", "Sanitation Staff View": "सफ़ाई कर्मचारी दृश्य", "LU Green Campus – Smart Waste Management Platform": "एलयू ग्रीन कैंपस – स्मार्ट कचरा प्रबंधन प्लेटफ़ॉर्म", "Choose your view": "अपना दृश्य चुनें", "Report issues, find dustbins, learn waste segregation": "समस्या बताएं, कूड़ेदान खोजें, कचरा अलग करना सीखें", "Priority analysis, sensor monitoring, alerts": "प्राथमिकता विश्लेषण, सेंसर निगरानी, चेतावनियां", "What is real in this prototype": "इस प्रोटोटाइप में क्या असली है", "Working": "चालू", "Simulated": "नकली (सिम्युलेटेड)", "Future": "भविष्य में", "Charts, what-if analysis, alerts, CSV export, local saving, language switch": "चार्ट, क्या-होगा-अगर विश्लेषण, चेतावनियां, CSV एक्सपोर्ट, स्थानीय सेव, भाषा बदलना", "Sensor readings and manual test readings": "सेंसर रीडिंग और हाथ से डाली गई टेस्ट रीडिंग", "Real IoT sensors, backend reporting, verified bin map and live bin status": "असली IoT सेंसर, बैकएंड रिपोर्टिंग, जांचा हुआ कूड़ेदान नक्शा और लाइव स्थिति", "Help keep our campus clean": "हमारे कैंपस को साफ़ रखने में मदद करें", "📝 Report an Issue": "📝 समस्या की रिपोर्ट करें", "📍 Locate Dustbins": "📍 कूड़ेदान खोजें", "📚 Waste Segregation": "📚 कचरे का पृथक्करण", "Prototype: reports are saved only in this browser. They are NOT sent to university authorities.": "प्रोटोटाइप: रिपोर्ट केवल इसी ब्राउज़र में सेव होती हैं। ये विश्वविद्यालय अधिकारियों को नहीं भेजी जातीं।", "Select zone": "ज़ोन चुनें", "Select issue type": "समस्या का प्रकार चुनें", "Describe the problem (optional)": "समस्या बताएं (वैकल्पिक)", "Submit Report": "रिपोर्ट जमा करें", "Overflowing dustbin": "कूड़ेदान भरकर बाहर गिर रहा है", "Missing dustbin": "कूड़ेदान नहीं है", "Improper waste segregation": "कचरा गलत तरीके से अलग किया गया", "Unclean campus area": "कैंपस का क्षेत्र गंदा है", "Other": "अन्य", "Report saved on this device as {0}. Prototype only: it has NOT been sent to university authorities.": "रिपोर्ट इस डिवाइस पर {0} के रूप में सेव हुई। केवल प्रोटोटाइप: यह विश्वविद्यालय अधिकारियों को नहीं भेजी गई है।", "Please select a zone and an issue type.": "कृपया ज़ोन और समस्या का प्रकार चुनें।", "Report history": "रिपोर्ट इतिहास", "Export reports CSV": "रिपोर्ट CSV एक्सपोर्ट करें", "Report ID": "रिपोर्ट आईडी", "Date / time": "दिनांक / समय", "Issue": "समस्या", "Description": "विवरण", "No reports yet.": "अभी कोई रिपोर्ट नहीं।", "Not active: verified dustbin locations and a live data source are required. No bin locations or status are shown until they are added.": "चालू नहीं: इसके लिए जांचे हुए कूड़ेदान स्थान और लाइव डेटा स्रोत चाहिए। जब तक ये जोड़े नहीं जाते, कोई स्थान या स्थिति नहीं दिखाई जाएगी।", "All zones": "सभी ज़ोन", "Search bin ID or zone": "कूड़ेदान आईडी या ज़ोन खोजें", "Search": "खोजें", "Campus map placeholder": "कैंपस नक्शे की जगह (प्लेसहोल्डर)", "General": "सामान्य", "Wet waste": "गीला कचरा", "Dry waste": "सूखा कचरा", "Future bin types · Status: not connected": "भविष्य के कूड़ेदान प्रकार · स्थिति: जुड़ा नहीं है", "No verified bins to show.": "दिखाने के लिए कोई जांचा हुआ कूड़ेदान नहीं है।", "Wet Waste": "गीला कचरा", "Food scraps and other waste that rots quickly.": "खाने के बचे हिस्से और वह कचरा जो जल्दी सड़ जाता है।", "Examples: vegetable peels, leftover food, tea leaves": "उदाहरण: सब्ज़ी के छिलके, बचा खाना, चायपत्ती", "Use a wet-waste bin or compost. Do not mix with dry waste.": "गीले कचरे के डिब्बे या खाद गड्ढे में डालें। सूखे कचरे में न मिलाएं।", "Dry Waste": "सूखा कचरा", "Clean, dry waste that does not rot.": "साफ़, सूखा कचरा जो सड़ता नहीं।", "Examples: paper, cardboard, wrappers": "उदाहरण: कागज़, गत्ता, रैपर", "Use a dry-waste bin. Keep it clean and dry.": "सूखे कचरे के डिब्बे में डालें। इसे साफ़ और सूखा रखें।", "Recyclable Waste": "रीसायकल होने वाला कचरा", "Clean items that can be made into new products.": "साफ़ चीज़ें जिनसे नया सामान बन सकता है।", "Examples: plastic bottles, glass, cans, newspapers": "उदाहरण: प्लास्टिक की बोतलें, कांच, डिब्बे, अख़बार", "Empty, rinse and dry, then put in a recycling bin.": "खाली करें, धोकर सुखाएं, फिर रीसायकल डिब्बे में डालें।", "E-Waste": "ई-कचरा", "Old electronics and their accessories.": "पुराने इलेक्ट्रॉनिक सामान और उनके एक्सेसरी।", "Examples: batteries, chargers, earphones, old phones": "उदाहरण: बैटरी, चार्जर, ईयरफ़ोन, पुराने फ़ोन", "Never use a normal bin. Give to an authorised e-waste collection point.": "सामान्य डिब्बे में न डालें। अधिकृत ई-कचरा संग्रह केंद्र में दें।", "Hazardous Waste": "खतरनाक कचरा", "Waste that can harm people or the environment.": "वह कचरा जो लोगों या पर्यावरण को नुकसान पहुंचा सकता है।", "Examples: medicines, chemicals, paint, sharp objects, lab waste": "उदाहरण: दवाइयां, रसायन, पेंट, नुकीली चीज़ें, प्रयोगशाला का कचरा", "Keep separate and sealed. Hand over to staff or the lab in-charge.": "अलग और बंद रखें। सफ़ाई कर्मचारी या लैब प्रभारी को सौंपें।", "Disposal:": "निपटान:"};
+const NEWHI={"Skip to main content":"मुख्य सामग्री पर जाएं","☰ Menu":"☰ मेनू","Language":"भाषा","Stored locally":"स्थानीय रूप से सेव","Student reports, what-if edits and thresholds (this browser only)":"छात्र रिपोर्ट, क्या-होगा-अगर बदलाव और सीमाएं (केवल इसी ब्राउज़र में)","Data Transparency & Update Status":"डेटा पारदर्शिता और अपडेट की स्थिति","The figures in this platform are preliminary proxy values. They are not measured readings and must not be treated as real-time or verified university data.":"इस प्लेटफ़ॉर्म के आंकड़े प्रारंभिक अनुमानित (प्रॉक्सी) मान हैं। ये मापी गई रीडिंग नहीं हैं और इन्हें रीयल-टाइम या विश्वविद्यालय द्वारा सत्यापित डेटा न समझें।","Baseline Records":"आधार रिकॉर्ड","Existing proxy-based zone records (8 zones, 5 proxy parameters, scale 1–5)":"मौजूदा अनुमान-आधारित ज़ोन रिकॉर्ड (8 ज़ोन, 5 अनुमानित मानदंड, पैमाना 1–5)","Proxy":"अनुमानित","Authentic University Data":"विश्वविद्यालय का प्रामाणिक डेटा","Awaiting authorised data access":"अधिकृत डेटा एक्सेस की प्रतीक्षा है","Pending":"लंबित","Latest Verified Update":"नवीनतम सत्यापित अपडेट","Pending university data":"विश्वविद्यालय के डेटा की प्रतीक्षा","IoT Integration":"IoT एकीकरण","Planned; physical sensors are not connected":"योजनाबद्ध; कोई असली सेंसर जुड़ा नहीं है","Planned":"योजनाबद्ध","Data Reliability":"डेटा की विश्वसनीयता","Preliminary proxy-based assessment":"प्रारंभिक अनुमान-आधारित आकलन","This section will be updated when authorised university data is received.":"अधिकृत विश्वविद्यालय डेटा मिलने पर यह अनुभाग अपडेट किया जाएगा।","Proxy data":"अनुमानित डेटा","Preliminary proxy-based values, not measured campus readings. Simulated and test readings are not from physical sensors.":"प्रारंभिक अनुमान-आधारित मान, कैंपस की मापी गई रीडिंग नहीं। नकली और टेस्ट रीडिंग असली सेंसर से नहीं हैं।","View data status":"डेटा स्थिति देखें","Showing EDITED what-if values or thresholds. These are not the baseline proxy records.":"बदले हुए क्या-होगा-अगर मान या सीमाएं दिख रही हैं। ये आधार अनुमान रिकॉर्ड नहीं हैं।","Showing baseline proxy records (unedited). Not measured data.":"आधार अनुमान रिकॉर्ड दिख रहे हैं (बिना बदलाव)। मापा हुआ डेटा नहीं।","Priority score = average of the five proxy scores (1–5). High ≥ {0}, Medium ≥ {1}.":"प्राथमिकता स्कोर = पांचों अनुमानित स्कोर (1–5) का औसत। उच्च ≥ {0}, मध्यम ≥ {1}।","Charts could not be loaded (check your internet connection). The data table below shows the same values.":"चार्ट लोड नहीं हो सके (इंटरनेट कनेक्शन जांचें)। नीचे की तालिका में वही मान हैं।","Overview":"सारांश","Analysis":"विश्लेषण","Alerts":"चेतावनियां","What-if":"क्या-होगा-अगर","Sensors":"सेंसर","Staff sections":"कर्मचारी अनुभाग","View chart data as a table":"चार्ट का डेटा तालिका के रूप में देखें","Priority":"प्राथमिकता","Bar chart of priority score by campus zone (proxy data)":"कैंपस ज़ोन के अनुसार प्राथमिकता स्कोर का बार चार्ट (अनुमानित डेटा)","Bar chart comparing footfall and infrastructure gap proxies by zone":"ज़ोन के अनुसार आवाजाही और सुविधाओं की कमी (अनुमानित) की तुलना का बार चार्ट","Pie chart of zones by priority level (proxy data)":"प्राथमिकता स्तर के अनुसार ज़ोन का पाई चार्ट (अनुमानित डेटा)","Bar chart of smart-bin sensor suitability by zone (proxy data)":"ज़ोन के अनुसार स्मार्ट-बिन सेंसर उपयुक्तता का बार चार्ट (अनुमानित डेटा)","Alerts are triggered only by simulated, test or API readings, never by verified campus data.":"चेतावनियां केवल नकली, टेस्ट या API रीडिंग से बनती हैं, सत्यापित कैंपस डेटा से कभी नहीं।","All readings here are simulated or manually entered. They are not measured campus data and not from physical sensors.":"यहां की सभी रीडिंग नकली या हाथ से डाली गई हैं। ये कैंपस का मापा हुआ डेटा नहीं हैं और असली सेंसर से नहीं हैं।","The API box is an experimental test interface. It is not an IoT integration: no physical sensors, cloud service or backend exist yet.":"API बॉक्स एक प्रयोगात्मक टेस्ट इंटरफ़ेस है। यह IoT एकीकरण नहीं है: अभी कोई असली सेंसर, क्लाउड सेवा या बैकएंड मौजूद नहीं है।","High priority threshold":"उच्च प्राथमिकता की सीमा","Medium priority threshold":"मध्यम प्राथमिकता की सीमा","Sensor suitability threshold":"सेंसर उपयुक्तता की सीमा","The Medium threshold always stays below the High threshold. Default thresholds: High 3.5, Medium 2.5.":"मध्यम सीमा हमेशा उच्च सीमा से नीचे रहती है। डिफ़ॉल्ट सीमाएं: उच्च 3.5, मध्यम 2.5।","Zone (required)":"ज़ोन (आवश्यक)","Issue type (required)":"समस्या का प्रकार (आवश्यक)","Description (optional)":"विवरण (वैकल्पिक)","Please select a zone.":"कृपया ज़ोन चुनें।","Please select an issue type.":"कृपया समस्या का प्रकार चुनें।","Could not save in this browser (storage may be blocked).":"इस ब्राउज़र में सेव नहीं हो सका (स्टोरेज बंद हो सकता है)।","Reports shown here exist only in this browser. They are not verified university records.":"यहां दिखाई गई रिपोर्ट केवल इसी ब्राउज़र में हैं। ये सत्यापित विश्वविद्यालय रिकॉर्ड नहीं हैं।","Locate Dustbins":"कूड़ेदान खोजें","Awaiting verified location data":"जांचे हुए स्थान डेटा की प्रतीक्षा है","Enter a valid web address starting with https://":"https:// से शुरू होने वाला सही वेब पता लिखें","Browsers block http:// addresses on an https page. Use an https:// address.":"https पेज पर ब्राउज़र http:// पते को रोक देते हैं। https:// पता इस्तेमाल करें।","Academic prototype. All figures are preliminary proxy values, not verified Lucknow University data.":"शैक्षणिक प्रोटोटाइप। सभी आंकड़े प्रारंभिक अनुमानित मान हैं, लखनऊ विश्वविद्यालय द्वारा सत्यापित डेटा नहीं।","Total zones":"कुल ज़ोन","High-priority zones":"उच्च प्राथमिकता वाले ज़ोन","Sensor-recommended zones":"सेंसर के लिए सुझाए गए ज़ोन"};Object.assign(HI,NEWHI);const RV={};for(const k in HI)RV[HI[k]]=k;
 const tr=(s,...a)=>{let r=(lang==="hi"&&HI[s])||s;a.forEach((x,i)=>r=r.split("{"+i+"}").join(x));return r};
 const un=s=>RV[s]||s;
 function chartLang(){C.c1.options.scales.x.title.text=tr("Priority score (mean)");C.c4.options.scales.x.title.text=tr("Smart sensor suitability (1-5)");
@@ -157,16 +205,17 @@ function applyLang(){const w=document.createTreeWalker(document.body,NodeFilter.
 <script>
 const BASE=[["Academic Block / Classrooms",4,3,3,2,2],["Library",3,3,2,2,1],["Canteen / Cafeteria",5,5,4,4,3],["Hostel / Residential",5,5,4,4,3],["Labs / Workshops",3,2,3,4,3],["Administrative Offices",3,3,3,2,2],["Main Entry / Visitor Area",4,4,3,3,2],["Gardens / Outdoor Areas",3,4,3,2,2]];
 const PROX=["Footfall","Waste generation","Overflow risk","Infrastructure gap","Sensor suitability"];
-const COL={High:"#4F81BD",Low:"#C0504D",Medium:"#9BBB59"};
+const COL={High:"#B4533C",Medium:"#C99A2E",Low:"#6B9A7A"};
 const $=id=>document.getElementById(id);
 const fresh=()=>({z:BASE.map(r=>({n:r[0],v:r.slice(1)})),hi:3.5,med:2.5,sens:3,alert:80});
 let S=fresh(),cat="all",sel=null,zi=0,fill={},timer=null;
-try{const s=JSON.parse(localStorage.getItem("luw")||"null");if(s&&s.z&&s.z.length===8)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("luw")||"null");if(s&&Array.isArray(s.z)&&s.z.length===8&&s.z.every((z,i)=>z&&z.n===BASE[i][0]&&Array.isArray(z.v)&&z.v.length===5&&z.v.every(x=>Number.isInteger(x)&&x>=1&&x<=5))&&Number.isFinite(s.hi)&&Number.isFinite(s.med)&&s.hi>s.med&&Number.isInteger(s.sens)&&s.sens>=1&&s.sens<=5)S=s}catch(e){}
 S.alert=S.alert||80;
 const save=()=>{try{localStorage.setItem("luw",JSON.stringify(S))}catch(e){}};
 const score=z=>z.v.reduce((a,b)=>a+b,0)/5;
 const catOf=z=>{const s=score(z);return s>=S.hi?"High":s>=S.med?"Medium":"Low"};
 const vis=()=>S.z.filter(z=>(cat==="all"||catOf(z)===cat)&&(!sel||z.n===sel));
+const selC=()=>getComputedStyle(document.documentElement).getPropertyValue("--navy").trim()||"#1F5B3A";
 const mut=()=>getComputedStyle(document.documentElement).getPropertyValue("--mut").trim()||"#5b6573";
 const lineC=()=>getComputedStyle(document.documentElement).getPropertyValue("--line").trim()||"#ccc";
 Chart.defaults.font.family="Calibri,Carlito,Arial,sans-serif";
@@ -177,20 +226,20 @@ const baseOpt=(h)=>({responsive:true,maintainAspectRatio:false,indexAxis:h?"y":"
  onHover:(e,els)=>{e.native.target.style.cursor=els.length?"pointer":"default"}});
 const C={};
 C.c1=mk("c1",{type:"bar",data:{labels:[],datasets:[{data:[],backgroundColor:[]}]},options:Object.assign(baseOpt(true),{scales:{x:{min:0,max:5,title:{display:true,text:"Priority score (mean)"}}}})});
-C.c2=mk("c2",{type:"bar",data:{labels:[],datasets:[{label:"Footfall proxy",data:[],backgroundColor:"#4F81BD"},{label:"Infrastructure gap proxy",data:[],backgroundColor:"#C0504D"}]},options:Object.assign(baseOpt(false),{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{min:0,max:5}}})});
+C.c2=mk("c2",{type:"bar",data:{labels:[],datasets:[{label:"Footfall proxy",data:[],backgroundColor:"#3E8E63"},{label:"Infrastructure gap proxy",data:[],backgroundColor:"#B4533C"}]},options:Object.assign(baseOpt(false),{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{min:0,max:5}}})});
 C.c3=mk("c3",{type:"pie",data:{labels:["High","Low","Medium"],datasets:[{data:[],backgroundColor:[COL.High,COL.Low,COL.Medium]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}},
  onClick:(e,els,ch)=>{if(els.length){const l=un(ch.data.labels[els[0].index]);cat=cat===l?"all":l;draw()}}}});
 C.c4=mk("c4",{type:"bar",data:{labels:[],datasets:[{data:[],backgroundColor:[]}]},options:Object.assign(baseOpt(true),{scales:{x:{min:0,max:5,title:{display:true,text:"Smart sensor suitability (1-5)"}}}})});
 
 function draw(){
  const all=S.z,v=vis(),sorted=[...v].sort((a,b)=>score(b)-score(a));
- const dim=n=>sel&&n!==sel?"#4F81BD55":"#4F81BD";
- const d1=C.c1.data;d1.labels=sorted.map(z=>tr(z.n));d1.datasets[0].data=sorted.map(z=>+score(z).toFixed(2));d1.datasets[0].backgroundColor=sorted.map(z=>sel===z.n?"#1F497D":"#4F81BD");
+ const dim=n=>sel&&n!==sel?"#3E8E6355":"#3E8E63";
+ const d1=C.c1.data;d1.labels=sorted.map(z=>tr(z.n));d1.datasets[0].data=sorted.map(z=>+score(z).toFixed(2));d1.datasets[0].backgroundColor=sorted.map(z=>COL[catOf(z)]);d1.datasets[0].borderColor=sorted.map(z=>sel===z.n?selC():"transparent");d1.datasets[0].borderWidth=sorted.map(z=>sel===z.n?3:0);
  const d2=C.c2.data;const o2=cat==="all"&&!sel?all:v;d2.labels=o2.map(z=>tr(z.n));d2.datasets[0].data=o2.map(z=>z.v[0]);d2.datasets[1].data=o2.map(z=>z.v[3]);
  const base=sel?all.filter(z=>z.n===sel):all;
  C.c3.data.datasets[0].data=["High","Low","Medium"].map(c=>base.filter(z=>catOf(z)===c).length);
  C.c3.data.datasets[0].borderWidth=0;chartLang();
- const s4=[...v].sort((a,b)=>b.v[4]-a.v[4]);const d4=C.c4.data;d4.labels=s4.map(z=>tr(z.n));d4.datasets[0].data=s4.map(z=>z.v[4]);d4.datasets[0].backgroundColor=s4.map(z=>z.v[4]>=S.sens?(sel===z.n?"#1F497D":"#4F81BD"):"#4F81BD66");
+ const s4=[...v].sort((a,b)=>b.v[4]-a.v[4]);const d4=C.c4.data;d4.labels=s4.map(z=>tr(z.n));d4.datasets[0].data=s4.map(z=>z.v[4]);d4.datasets[0].backgroundColor=s4.map(z=>z.v[4]>=S.sens?(sel===z.n?selC():"#3E8E63"):"#3E8E6366");
  Object.values(C).forEach(c=>{const m=mut(),l=lineC();if(c.options.scales){for(const k in c.options.scales){const s=c.options.scales[k];s.ticks={color:m};s.grid={color:l};if(s.title)s.title.color=m}}
   if(c.options.plugins.legend.labels===undefined)c.options.plugins.legend.labels={color:m};c.update()});
  $("k1").textContent=v.length;$("k2").textContent=v.filter(z=>catOf(z)==="High").length;
@@ -198,8 +247,14 @@ function draw(){
  const sz=v.filter(z=>z.v[4]>=S.sens);$("k4").textContent=sz.length;$("k4s").textContent=tr("suitability ≥ {0}",S.sens);
  $("selinfo").textContent=sel?tr("Zone filter: {0}",tr(sel)):tr("Zone filter: all zones (click any bar to focus a zone)");
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
- panel();sim();showAlerts();save();
+ panel();sim();showAlerts();dataTable();status();save();
 }
+const zEd=z=>BASE.find(r=>r[0]===z.n).slice(1).some((x,i)=>x!==z.v[i]);
+const thEd=()=>S.hi!==3.5||S.med!==2.5||S.sens!==3;
+function status(){const e=S.z.some(zEd)||thEd(),el=$("dstat");el.className="dstat"+(e?" ed":"");
+ el.textContent=tr(e?"Showing EDITED what-if values or thresholds. These are not the baseline proxy records.":"Showing baseline proxy records (unedited). Not measured data.");
+ $("how").textContent=tr("Priority score = average of the five proxy scores (1–5). High ≥ {0}, Medium ≥ {1}.",S.hi,S.med)}
+function dataTable(){$("dtb").innerHTML=S.z.map(z=>`<tr><td>${tr(z.n)}</td>${z.v.map(x=>`<td>${x}</td>`).join("")}<td>${score(z).toFixed(2)}</td><td>${tr(catOf(z))}</td></tr>`).join("")}
 const cb=$("catbar");
 ["all","High","Medium","Low"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.dataset.c=c;b.textContent=c==="all"?"All":c;b.onclick=()=>{cat=c;draw()};cb.appendChild(b)});
 const zs=$("zsel");S.z.forEach((z,i)=>zs.add(new Option(z.n,i)));
@@ -207,13 +262,14 @@ zs.onchange=()=>{zi=+zs.value;panel()};
 const sl=$("sliders");PROX.forEach((p,i)=>{const r=document.createElement("div");r.className="row";r.innerHTML=`<span>${p}</span><input type="range" min="1" max="5" step="1" data-i="${i}" aria-label="${p}"><b></b>`;sl.appendChild(r);
  r.querySelector("input").oninput=e=>{S.z[zi].v[i]=+e.target.value;draw()}});
 function panel(){zs.value=zi;const z=S.z[zi];sl.querySelectorAll("input").forEach((inp,i)=>{inp.value=z.v[i];inp.nextElementSibling.textContent=z.v[i]});
- const c=catOf(z);$("res").innerHTML=`${tr("Priority score")} <b>${score(z).toFixed(1)}</b> · <span class="tag" style="background:${COL[c]}">${tr(c)}</span> · ${tr(z.v[4]>=S.sens?"sensor recommended":"sensor not recommended")}`;
+ const c=catOf(z);$("res").innerHTML=`${tr("Priority score")} <b>${score(z).toFixed(1)}</b> · <span class="tag" style="background:${COL[c]};color:${c==="High"?"#fff":"#111"}">${tr(c)}</span> · ${tr(z.v[4]>=S.sens?"sensor recommended":"sensor not recommended")}`;
  [["hi","hiv"],["med","medv"],["sens","sensv"]].forEach(([k,o])=>{$(k).value=S[k];$(o).textContent=S[k]})}
-[["hi",1],["med",1],["sens",0]].forEach(([k])=>{$(k).oninput=e=>{S[k]=+e.target.value;draw()}});
+[["hi"],["med"],["sens"]].forEach(([k])=>{$(k).oninput=e=>{S[k]=+e.target.value;if(k==="hi")S.hi=Math.max(S.hi,+(S.med+0.1).toFixed(1));if(k==="med")S.med=Math.min(S.med,+(S.hi-0.1).toFixed(1));draw()}});
 $("clear").onclick=()=>{cat="all";sel=null;draw()};
 $("reset").onclick=()=>{S=fresh();cat="all";sel=null;draw()};
-$("csv").onclick=()=>{const rows=[["Campus zone",...PROX.map(p=>p+" proxy (1-5)"),"Priority score (mean)","priority category"],...vis().map(z=>[z.n,...z.v,score(z).toFixed(2),catOf(z)])];
- const t=rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(t);a.download="lu_waste_zones.csv";a.click()};
+$("csv").onclick=()=>{const th=S.hi+"/"+S.med+"/"+S.sens+(thEd()?" (edited)":" (default)");
+ const rows=[["Campus zone",...PROX.map(p=>p+" proxy (1-5)"),"Priority score (mean)","priority category","Data status","Thresholds used (High/Medium/Sensor)"],...vis().map(z=>[z.n,...z.v,score(z).toFixed(2),catOf(z),zEd(z)?"Proxy - EDITED what-if (not baseline, not measured)":"Proxy - baseline (not measured, not verified)",th])];
+ const t=rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+t);a.download="lu_waste_zones.csv";a.click()};
 
 const hist={},alerts=[],alerted={};let clock=Date.now(),poll=null,aid=0;
 const now=()=>timer?clock:Date.now();
@@ -254,6 +310,8 @@ async function pull(){try{const r=await fetch($("url").value.trim());if(!r.ok)th
  j.forEach(x=>{if(ingest({zone:x.zone||x.bin,fill:x.fill??x.level,time:x.time||x.timestamp}))n++});st("API: {0} readings received at {1}",n,tm(Date.now()))}
  catch(e){st("Could not read the API ({0}). The address may be wrong, or the server must allow browser access (CORS). Pages with restricted network access cannot call outside servers.",e.message)}}
 $("conn").onclick=()=>{if(!$("url").value.trim()){st("Type your API address first. No physical sensors or cloud service are connected yet.");return}
+ let u;try{u=new URL($("url").value.trim());if(!/^https?:$/.test(u.protocol))throw 0}catch(e){st("Enter a valid web address starting with https://");return}
+ if(u.protocol==="http:"&&location.protocol==="https:"){st("Browsers block http:// addresses on an https page. Use an https:// address.");return}
  stop();Object.keys(hist).forEach(k=>delete hist[k]);st("Connecting to the API...");pull();poll=setInterval(pull,Math.max(2,+$("ivl").value||10)*1000)};
 st("No physical sensors are connected yet. Use the simulator, send a test reading, or connect an API.");showAlerts();
 matchMedia("(prefers-color-scheme:dark)").addEventListener?.("change",draw);
@@ -261,7 +319,7 @@ draw();
 </script><script>
 const ZN=BASE.map(r=>r[0]),CATS=["Overflowing dustbin","Missing dustbin","Improper waste segregation","Unclean campus area","Other"];
 const BINS=[]; /* FUTURE: add verified records here or load from an API: {id,zone,type:"general|wet|dry",lat,lng,status} */
-const LEARN=[["🍌","#2e9e5b","Wet Waste"],["📰","#4F81BD","Dry Waste"],["♻️","#1a9aa8","Recyclable Waste"],["🔋","#8e5bb5","E-Waste"],["⚠️","#C0504D","Hazardous Waste"]];
+const LEARN=[["🍌","#2e9e5b","Wet Waste"],["📰","#3E8E63","Dry Waste"],["♻️","#1a9aa8","Recyclable Waste"],["🔋","#8e5bb5","E-Waste"],["⚠️","#B4533C","Hazardous Waste"]];
 const LD={"Wet Waste":["Food scraps and other waste that rots quickly.","Examples: vegetable peels, leftover food, tea leaves","Use a wet-waste bin or compost. Do not mix with dry waste."],
 "Dry Waste":["Clean, dry waste that does not rot.","Examples: paper, cardboard, wrappers","Use a dry-waste bin. Keep it clean and dry."],
 "Recyclable Waste":["Clean items that can be made into new products.","Examples: plastic bottles, glass, cans, newspapers","Empty, rinse and dry, then put in a recycling bin."],
@@ -269,6 +327,7 @@ const LD={"Wet Waste":["Food scraps and other waste that rots quickly.","Example
 "Hazardous Waste":["Waste that can harm people or the environment.","Examples: medicines, chemicals, paint, sharp objects, lab waste","Keep separate and sealed. Hand over to staff or the lab in-charge."]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let reps=[];try{reps=JSON.parse(localStorage.getItem("luReports")||"[]")}catch(e){}
+if(!Array.isArray(reps))reps=[];reps=reps.filter(r=>r&&typeof r==="object"&&r.id);
 function fillSel(id,arr){const s=$(id);arr.forEach(x=>s.add(new Option(x,x)))}
 fillSel("rz",ZN);fillSel("rc",CATS);fillSel("lz",ZN);
 function renderStudent(){
@@ -276,23 +335,32 @@ function renderStudent(){
  const q=$("lq").value.trim().toLowerCase(),z=$("lz").value,b=BINS.filter(x=>(!z||x.zone===z)&&(!q||(x.id+x.zone).toLowerCase().includes(q)));
  $("binlist").innerHTML=b.length?b.map(x=>`<div class="al"><small>${esc(x.type)}</small><span><b>${esc(x.id)}</b> · ${esc(tr(x.zone))}</span><small>${esc(x.status||"")}</small></div>`).join(""):`<div class="note">${tr("No verified bins to show.")}</div>`;
  $("cats").innerHTML=LEARN.map(([ic,c,t])=>`<div class="cat" style="--c:${c}"><div class="ic">${ic}</div><h3>${tr(t)}</h3><p>${tr(LD[t][0])}</p><p><i>${tr(LD[t][1])}</i></p><p><b>${tr("Disposal:")}</b> ${tr(LD[t][2])}</p></div>`).join("")}
-$("rsub").onclick=()=>{const zone=$("rz").value,cat=$("rc").value,ok=$("rok");ok.hidden=false;
- if(!zone||!cat){ok.textContent=tr("Please select a zone and an issue type.");return}
+$("rd").oninput=()=>{$("cnt").textContent=$("rd").value.length+"/300"};
+$("rform").onsubmit=e=>{e.preventDefault();const zone=$("rz").value,cat=$("rc").value,ok=$("rok");
+ $("ezz").textContent=zone?"":tr("Please select a zone.");$("ecc").textContent=cat?"":tr("Please select an issue type.");
+ $("rz").setAttribute("aria-invalid",String(!zone));$("rc").setAttribute("aria-invalid",String(!cat));
+ if(!zone||!cat){ok.hidden=true;$(zone?"rc":"rz").focus();return}
  const t=Date.now(),id="R-"+t.toString(36).toUpperCase();reps.unshift({id,t,zone,cat,desc:$("rd").value.trim()});
- try{localStorage.setItem("luReports",JSON.stringify(reps))}catch(e){}
- $("rd").value="";ok.textContent=tr("Report saved on this device as {0}. Prototype only: it has NOT been sent to university authorities.",id);renderStudent()};
+ try{localStorage.setItem("luReports",JSON.stringify(reps))}catch(err){$("ezz").textContent=tr("Could not save in this browser (storage may be blocked).")}
+ $("rd").value="";$("cnt").textContent="0/300";$("rz").value="";$("rc").value="";ok.hidden=false;ok.textContent=tr("Report saved on this device as {0}. Prototype only: it has NOT been sent to university authorities.",id);renderStudent()};
+const cs=x=>{x=String(x);return /^[=+\-@\t\r]/.test(x)?"'"+x:x};
 $("rcsv").onclick=()=>{const rows=[["Report ID","Date/time","Zone","Issue","Description","Status"],...reps.map(r=>[r.id,new Date(r.t).toISOString(),r.zone,r.cat,r.desc,"Saved locally only"])];
- const t=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+t);a.download="lu_student_reports.csv";a.click()};
+ const t=rows.map(r=>r.map(x=>'"'+cs(x).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+t);a.download="lu_student_reports.csv";a.click()};
 $("lz").onchange=$("lq").oninput=renderStudent;
 function showView(v){["home","student","staff"].forEach(k=>$(k).hidden=k!==v);
  document.querySelectorAll("[data-v].btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- if(v==="staff")Object.values(C).forEach(c=>c.resize());scrollTo(0,0)}
+ if(v==="staff")Object.values(C).forEach(c=>c.resize());scrollTo(0,0);$("nv").classList.remove("open");$("mt").setAttribute("aria-expanded","false");if(started)$(v).focus({preventScroll:true})}
 function showSec(s){["rep","loc","learn"].forEach(k=>$("s-"+k).hidden=k!==s);document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s))}
 function setLang(l){lang=l;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
  renderStudent();draw();if(lastSt[0])st(...lastSt);applyLang()}
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>showView(b.dataset.v));
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>showSec(b.dataset.s));
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-showView("home");showSec("rep");setLang("en");
+let started=false;const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector(".top").offsetHeight+"px");addEventListener("resize",hh);
+$("mt").onclick=()=>{const o=$("nv").classList.toggle("open");$("mt").setAttribute("aria-expanded",String(o));hh()};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{showView("home");const t=$(b.dataset.go);t.scrollIntoView();t.focus({preventScroll:true})});
+$("skip").onclick=e=>{e.preventDefault();document.querySelector(".wrap:not([hidden])").focus()};
+showView("home");showSec("rep");setLang("en");started=true;hh();
+if(window.CHARTFAIL){$("cfail").hidden=false;$("dtab").open=true}
 </script>
 </body></html>
